@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>Orchard &amp; Berry | Fruit, picked with care</title>
+  <style>
+    :root{--ink:#19392d;--green:#285b43;--lime:#d8e9ae;--cream:#f8f6ef;--coral:#f06f50;--muted:#6d766d;--line:#e4e6dc}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--cream);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #ec795c;outline-offset:3px}
+    .topline{background:var(--ink);color:white;text-align:center;padding:8px 14px;font-size:12px;letter-spacing:.04em}
+    header{position:sticky;top:0;z-index:3;background:#f8f6eff2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .logo{font-family:Georgia,serif;font-size:21px;font-weight:bold;letter-spacing:-.04em}.logo span{color:var(--coral)}
+    .navlinks{display:flex;gap:22px;font-size:14px}.navlinks a{color:inherit;text-decoration:none}
+    .button{border:0;border-radius:999px;background:var(--green);color:white;padding:11px 18px;font-weight:650}
+    .button.light{background:white;color:var(--green);border:1px solid var(--line)}.button.coral{background:var(--coral)}
+    main{max-width:1180px;margin:auto;padding:0 22px 50px}
+    .hero{margin:27px 0 42px;min-height:390px;border-radius:26px;background:#e8eddb;overflow:hidden;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;position:relative}
+    .hero-copy{padding:42px 10px 42px 52px;position:relative;z-index:1}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:750;color:var(--green)}
+    h1,h2,h3,p{margin-top:0}h1{font:clamp(44px,6.6vw,76px)/.98 Georgia,serif;letter-spacing:-.055em;margin:16px 0}
+    h2{font:clamp(30px,4vw,43px)/1.08 Georgia,serif;letter-spacing:-.035em;margin-bottom:8px}
+    .hero-copy p{max-width:420px;color:#4f6254}.hero-art{height:100%;min-height:330px;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at 53% 55%,#fff5d6 0 21%,transparent 22%),radial-gradient(ellipse at 57% 64%,#f8d895 0 33%,transparent 34%)}
+    .fruit-orbit{position:absolute;font-size:clamp(42px,6vw,74px);filter:drop-shadow(0 10px 8px #26432624);animation:float 4s ease-in-out infinite}
+    .fruit-orbit:nth-child(1){top:14%;left:28%}.fruit-orbit:nth-child(2){top:27%;right:19%;animation-delay:.7s}.fruit-orbit:nth-child(3){bottom:15%;left:22%;animation-delay:1.2s}.fruit-orbit:nth-child(4){bottom:17%;right:18%;animation-delay:.4s}.fruit-orbit:nth-child(5){top:48%;left:48%;font-size:clamp(48px,6.5vw,82px);animation-delay:1.6s}
+    @keyframes float{50%{transform:translateY(-8px) rotate(3deg)}}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:40px 0 18px}.section-head p{margin:0;color:var(--muted);font-size:14px}
+    .chips{display:flex;gap:9px;overflow:auto;padding:2px 0 6px}.chip{white-space:nowrap;border:1px solid var(--line);border-radius:99px;background:white;color:var(--ink);padding:9px 16px}.chip.active{background:var(--ink);color:white;border-color:var(--ink)}
+    .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .product{border:1px solid var(--line);border-radius:17px;background:#fff;overflow:hidden;transition:transform .18s,box-shadow .18s}.product:hover{transform:translateY(-3px);box-shadow:0 10px 28px #23432912}
+    .product-art{height:185px;display:grid;place-items:center;position:relative;background:var(--tone,#edf0dc);font-size:77px;cursor:pointer}
+    .product-art span{filter:drop-shadow(0 8px 8px #2633261f)}.badge{position:absolute;top:12px;left:12px;border-radius:99px;background:#fff;padding:5px 10px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    .product-info{padding:15px}.product-info h3{font-size:16px;margin-bottom:3px}.weight{font-size:12px;color:var(--muted);margin:0 0 13px}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .price{font-weight:750}.add{border:1px solid var(--green);background:white;color:var(--green);border-radius:99px;padding:8px 12px;font-size:13px;font-weight:700}.add:hover{background:var(--green);color:white}
+    .story{margin:54px 0 24px;padding:28px;border-radius:20px;background:#e5efdc;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .story h2{margin-bottom:5px}.story p{margin:0;color:#526652}
+    .delivery{display:flex;gap:10px;align-items:center}.delivery input{width:145px;border:1px solid #d5dacd;border-radius:99px;background:white;padding:11px 14px;color:var(--ink)}
+    .note{font-size:12px;color:var(--muted);margin-top:16px}.consent{padding:16px 18px;border:1px solid var(--line);background:#fff;border-radius:14px;margin:32px 0 10px}
+    .consent p{font-size:13px;color:var(--muted);margin:5px 0 12px}.consent-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+    footer{border-top:1px solid var(--line);padding:23px 0 4px;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}
+    .overlay{position:fixed;inset:0;background:#10231dc2;z-index:8;display:none;align-items:center;justify-content:center;padding:16px}.overlay.open{display:flex}
+    .dialog{width:min(540px,100%);max-height:90vh;overflow:auto;background:var(--cream);border-radius:20px;padding:23px;box-shadow:0 22px 90px #0003}
+    .dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.close{border:0;border-radius:50%;width:38px;height:38px;background:white;font-size:20px;color:var(--ink)}
+    .cart-row{display:grid;grid-template-columns:50px 1fr auto;align-items:center;gap:11px;border-bottom:1px solid var(--line);padding:12px 0}.cart-emoji{font-size:34px}.cart-row small{color:var(--muted)}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:white;border-radius:50%;width:28px;height:28px}
+    .total{display:flex;justify-content:space-between;font-weight:750;padding:15px 0}.empty{padding:18px 0;color:var(--muted)}
+    .toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:white;border-radius:99px;padding:11px 17px;z-index:12;transition:.2s}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr .8fr}.hero-copy{padding-left:30px}.navlinks{display:none}}
+    @media(max-width:560px){main{padding:0 14px 30px}.nav{padding:12px 15px}.hero{min-height:490px;grid-template-columns:1fr;margin-top:16px}.hero-copy{padding:31px 25px 0}.hero-art{min-height:220px}.fruit-orbit:nth-child(1){top:4%}.fruit-orbit:nth-child(2){top:18%}.fruit-orbit:nth-child(3){bottom:8%}.fruit-orbit:nth-child(4){bottom:7%}.fruit-orbit:nth-child(5){top:40%}.products{gap:10px}.product-art{height:140px;font-size:58px}.product-info{padding:12px}.product-info h3{font-size:14px}.product-bottom{align-items:flex-start;flex-direction:column}.add{width:100%}.story{align-items:flex-start;flex-direction:column;padding:22px}.delivery{width:100%;flex-wrap:wrap}.section-head{align-items:flex-start;flex-direction:column;margin-top:32px}footer{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<div class="topline">A little more colour in your day · Sample shop, not taking orders</div>
+<header><div class="nav">
+  <a class="logo" href="#" style="color:inherit;text-decoration:none">Orchard <span>&amp;</span> Berry</a>
+  <nav class="navlinks" aria-label="Main navigation"><a href="#shop">Shop fruit</a><a href="#story">Our promise</a><a href="#delivery">Delivery</a></nav>
+  <button class="button" id="openCart" aria-label="Open shopping basket">Basket <span id="cartCount">0</span></button>
+</div></header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><span class="eyebrow">Good fruit, good mood</span><h1>Fresh picks.<br>Bright days.</h1><p>Everyday favourites and little luxuries—from crisp grapes to juicy blueberries. Find something lovely for your fruit bowl.</p><a class="button coral" href="#shop" style="display:inline-block;text-decoration:none">Explore the fruit</a></div>
+    <div class="hero-art" aria-label="Illustration of colourful fruit"><span class="fruit-orbit">🍊</span><span class="fruit-orbit">🫐</span><span class="fruit-orbit">🍇</span><span class="fruit-orbit">🍓</span><span class="fruit-orbit">🥭</span></div>
+  </section>
+  <section id="shop">
+    <div class="section-head"><div><span class="eyebrow">Picked for your basket</span><h2>Shop the fruit</h2></div><p>Sample products and prices for this website demo.</p></div>
+    <div class="chips" role="group" aria-label="Filter fruit">
+      <button class="chip active" data-filter="all">All fruit</button><button class="chip" data-filter="everyday">Everyday</button><button class="chip" data-filter="exotic">Exotic picks</button><button class="chip" data-filter="berries">Berries</button>
+    </div>
+    <div class="products" id="products" aria-live="polite"></div>
+  </section>
+  <section class="story" id="story"><div><span class="eyebrow">From everyday to extraordinary</span><h2>A fruit bowl with a little wonder.</h2><p>Discover familiar favourites and try something new.</p></div><span aria-hidden="true" style="font-size:54px">🍎 🍇 🫐</span></section>
+  <section id="delivery"><div class="section-head"><div><span class="eyebrow">Your neighbourhood</span><h2>Delivery, your way</h2></div></div>
+    <form class="delivery" id="pinForm"><label for="pin">Check a PIN code</label><input id="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="6-digit PIN" pattern="[0-9]{6}" required><button class="button light" type="submit">Check</button></form>
+    <p id="pinResult" class="note" role="status">Demo only: live delivery areas and delivery times are not configured.</p>
+  </section>
+  <section class="consent" aria-label="Demo measurement preference"><strong>Demo measurement choice</strong><p>Allow test measurement to load your configured GTM container and send demo interactions to its tags. No tags are configured by default. This is not a production consent manager.</p><div class="consent-actions"><button class="button" id="allow">Allow test measurement</button><button class="button light" id="deny">Decline / withdraw</button><small id="status" role="status"></small></div></section>
+  <p class="note">Orchard &amp; Berry is a fictional demo storefront. Products, imagery, prices, stock, delivery and checkout are illustrative; no real orders are accepted.</p>
+  <footer><span>© Orchard &amp; Berry · Sample storefront</span><span>Fresh fruit, fictional shop.</span></footer>
+</main>
+<div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="dialog"><div class="dialog-head"><h2 id="cartTitle">Your basket</h2><button class="close" id="closeCart" aria-label="Close basket">×</button></div><div id="cartItems"></div><div class="total"><span>Sample subtotal</span><span id="subtotal">₹0</span></div><button class="button coral" id="checkout" style="width:100%">Continue to demo checkout</button><p class="note">Demo only. No payment or order will be made.</p></div></div>
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="dialog"><div class="dialog-head"><h2 id="detailTitle">Fruit details</h2><button class="close" id="closeDetail" aria-label="Close details">×</button></div><div id="detailContent"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+  const GTM_ID = 'GTM-XXXXXXX';
+  const consentKey = 'orchard-demo-measurement';
+  const fruit = [
+    {id:'OB-APL-RED-500',name:'Crisp red apples',size:'500 g · 3–4 apples',price:179,emoji:'🍎',category:'everyday',tone:'#f5e8dc',tag:'Everyday pick',description:'A colourful classic for lunchboxes and snack breaks.'},
+    {id:'OB-GRP-GRN-500',name:'Seedless green grapes',size:'500 g',price:189,emoji:'🍇',category:'everyday',tone:'#e9efdb',tag:'Popular',description:'Sweet, crisp seedless grapes for sharing or snacking.'},
+    {id:'OB-BRY-BLU-125',name:'Blueberries',size:'125 g punnet',price:399,emoji:'🫐',category:'berries',tone:'#e3e5f1',tag:'Exotic pick',description:'Little berries with a lovely deep-blue colour.'},
+    {id:'OB-BRY-STR-250',name:'Strawberries',size:'250 g punnet',price:249,emoji:'🍓',category:'berries',tone:'#f7e4dc',tag:'Berry favourite',description:'A bright, sweet addition to your fruit bowl.'},
+    {id:'OB-GRP-BLK-500',name:'Black grapes',size:'500 g',price:219,emoji:'🍇',category:'exotic',tone:'#e9e1eb',tag:'Exotic pick',description:'A rich-coloured grape variety for a change of pace.'},
+    {id:'OB-FRT-DRG-1',name:'Dragon fruit',size:'1 fruit',price:169,emoji:'🐉',category:'exotic',tone:'#f1e4ed',tag:'Try something new',description:'A striking tropical fruit with a vivid appearance.'},
+    {id:'OB-FRT-KIW-3',name:'Kiwi fruit',size:'Pack of 3',price:229,emoji:'🥝',category:'exotic',tone:'#e6edda',tag:'Exotic pick',description:'A tangy green fruit to brighten your fruit bowl.'},
+    {id:'OB-FRT-MNG-2',name:'Alphonso mangoes',size:'Pack of 2',price:349,emoji:'🥭',category:'everyday',tone:'#f6ebcf',tag:'Seasonal favourite',description:'A seasonal fruit-box concept; actual availability varies.'},
+    {id:'OB-FRT-AVO-1',name:'Avocado',size:'1 fruit',price:249,emoji:'🥑',category:'exotic',tone:'#e7efdc',tag:'Exotic pick',description:'A creamy-textured fruit for a savoury snack or salad.'},
+    {id:'OB-BRY-CHR-250',name:'Cherries',size:'250 g punnet',price:499,emoji:'🍒',category:'berries',tone:'#f3e0dd',tag:'Seasonal pick',description:'A bright seasonal fruit; availability may vary.'},
+    {id:'OB-BRY-RAS-125',name:'Raspberries',size:'125 g punnet',price:449,emoji:'🍓',category:'berries',tone:'#f7e4dc',tag:'Berry favourite',description:'A delicate berry for a colourful fruit bowl.'},
+    {id:'OB-FRT-MDN-500',name:'Mandarins',size:'500 g · 3–4 fruits',price:229,emoji:'🍊',category:'everyday',tone:'#f6ebcf',tag:'Everyday pick',description:'Easy-to-peel citrus fruit for a bright snack.'},
+    {id:'OB-FRT-KIG-3',name:'Golden kiwi',size:'Pack of 3',price:349,emoji:'🥝',category:'exotic',tone:'#eef0d3',tag:'Exotic pick',description:'A golden-fleshed kiwi variety; actual product appearance may vary by supplier.'},
+    {id:'OB-BRY-RCU-125',name:'Red currants',size:'125 g punnet',price:499,emoji:'🔴',category:'berries',tone:'#f4e3df',tag:'Seasonal pick',description:'A vivid, tart berry for seasonal fruit bowls.'},
+    {id:'OB-FRT-PLM-500',name:'Plums',size:'500 g · 3–4 fruits',price:299,emoji:'🍑',category:'everyday',tone:'#f0e2e8',tag:'Seasonal pick',description:'Juicy stone fruit; variety and availability change by season.'}
+  ];
+  window.dataLayer = window.dataLayer || [];
+  let allowed = sessionStorage.getItem(consentKey) === 'yes';
+  let gtmLoaded = false;
+  const basket = new Map();
+  const products = document.getElementById('products');
+  const status = document.getElementById('status');
+  const log = document.createElement('span');
+
+  function showStatus() {
+    status.textContent = allowed
+      ? (GTM_ID === 'GTM-XXXXXXX' ? 'Measurement allowed; GTM ID is a placeholder, so nothing is sent to GTM.' : 'Measurement allowed; test GTM is loading or loaded.')
+      : 'Measurement is off; no demo events are sent.';
+  }
+  function loadGtm() {
+    if (!allowed || gtmLoaded || GTM_ID === 'GTM-XXXXXXX') return;
+    if (!/^GTM-[A-Z0-9]+$/.test(GTM_ID)) { status.textContent = 'Invalid GTM container ID.'; return; }
+    gtmLoaded = true;
+    window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
+    script.onerror = function () { status.textContent = 'GTM failed to load; check the test container and network.'; };
+    document.head.appendChild(script);
+  }
+  function track(name, item, value, contentIds) {
+    if (!allowed) return;
+    if (!window.crypto || !window.crypto.randomUUID) {
+      status.textContent = 'Secure browser context required for test event IDs.';
+      return;
+    }
+    const data = {event:name,event_id:crypto.randomUUID(),value:value === undefined ? item.price : value,currency:'INR',content_ids:contentIds || [item.id],content_type:'product'};
+    window.dataLayer.push(data);
+    log.textContent = JSON.stringify(data);
+  }
+  function renderProducts(filter) {
+    const list = filter === 'all' ? fruit : fruit.filter(item => item.category === filter || (filter === 'exotic' && item.tag === 'Exotic pick'));
+    products.innerHTML = list.map(item => `<article class="product">
+      <div class="product-art" style="--tone:${item.tone}" data-detail="${item.id}" role="button" tabindex="0" aria-label="View ${item.name} details"><span aria-hidden="true">${item.emoji}</span><span class="badge">${item.tag}</span></div>
+      <div class="product-info"><h3>${item.name}</h3><p class="weight">${item.size}</p><div class="product-bottom"><span class="price">₹${item.price}</span><button class="add" data-add="${item.id}">Add to basket</button></div></div></article>`).join('');
+  }
+  function renderBasket() {
+    const entries = Array.from(basket.values());
+    document.getElementById('cartCount').textContent = entries.reduce((sum,row) => sum + row.qty,0);
+    document.getElementById('subtotal').textContent = '₹' + entries.reduce((sum,row) => sum + row.qty * row.item.price,0);
+    const container = document.getElementById('cartItems');
+    container.innerHTML = entries.length ? entries.map(({item,qty}) => `<div class="cart-row"><span class="cart-emoji">${item.emoji}</span><div><strong>${item.name}</strong><br><small>₹${item.price} · ${item.size}</small></div><div class="qty"><button data-qty="${item.id}" data-change="-1" aria-label="Remove one ${item.name}">−</button><span>${qty}</span><button data-qty="${item.id}" data-change="1" aria-label="Add one ${item.name}">+</button></div></div>`).join('') : '<p class="empty">Your basket is waiting for something lovely.</p>';
+  }
+  function showDetail(id) {
+    const item = fruit.find(row => row.id === id);
+    if (!item) return;
+    document.getElementById('detailContent').innerHTML = `<div style="background:${item.tone};border-radius:15px;text-align:center;padding:28px;font-size:82px">${item.emoji}</div><p class="eyebrow">${item.tag}</p><p>${item.description}</p><p><strong>₹${item.price}</strong> · ${item.size}</p><button class="button coral" data-add="${item.id}">Add to basket</button><p class="note">Illustrative product details; availability is not connected.</p>`;
+    document.getElementById('detailOverlay').classList.add('open');
+    track('view_content',item);
+  }
+  products.addEventListener('click', event => {
+    const add = event.target.closest('[data-add]');
+    if (add) {
+      const item = fruit.find(row => row.id === add.dataset.add);
+      if (!item) return;
+      const row = basket.get(item.id) || {item,qty:0};
+      row.qty++;
+      basket.set(item.id,row);
+      renderBasket();
+      track('add_to_cart',item);
+      document.getElementById('toast').textContent = item.name + ' added to your demo basket';
+      document.getElementById('toast').classList.add('show');
+      setTimeout(() => document.getElementById('toast').classList.remove('show'),1800);
+      return;
+    }
+    const detail = event.target.closest('[data-detail]');
+    if (detail) showDetail(detail.dataset.detail);
+  });
+  products.addEventListener('keydown', event => {
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('[data-detail]')) {
+      event.preventDefault();
+      showDetail(event.target.dataset.detail);
+    }
+  });
+  document.querySelectorAll('.chip').forEach(button => button.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(chip => chip.classList.toggle('active',chip === button));
+    renderProducts(button.dataset.filter);
+  }));
+  document.getElementById('openCart').addEventListener('click',() => document.getElementById('cartOverlay').classList.add('open'));
+  document.getElementById('closeCart').addEventListener('click',() => document.getElementById('cartOverlay').classList.remove('open'));
+  document.getElementById('closeDetail').addEventListener('click',() => document.getElementById('detailOverlay').classList.remove('open'));
+  document.querySelectorAll('.overlay').forEach(overlay => overlay.addEventListener('click',event => { if(event.target === overlay) overlay.classList.remove('open'); }));
+  document.getElementById('cartItems').addEventListener('click',event => {
+    const button = event.target.closest('[data-qty]');
+    if (!button) return;
+    const row = basket.get(button.dataset.qty);
+    if (!row) return;
+    row.qty += Number(button.dataset.change);
+    if (row.qty <= 0) basket.delete(button.dataset.qty);
+    renderBasket();
+  });
+  document.getElementById('detailContent').addEventListener('click',event => {
+    const button = event.target.closest('[data-add]');
+    if (!button) return;
+    const item = fruit.find(row => row.id === button.dataset.add);
+    if (!item) return;
+    const row = basket.get(item.id) || {item,qty:0};
+    row.qty++;
+    basket.set(item.id,row);
+    renderBasket();
+    track('add_to_cart',item);
+    document.getElementById('detailOverlay').classList.remove('open');
+  });
+  document.getElementById('checkout').addEventListener('click',() => {
+    const item = Array.from(basket.values())[0];
+    if (!item) {
+      document.getElementById('cartItems').innerHTML = '<p class="empty">Add a fruit to your basket before demo checkout.</p>';
+      return;
+    }
+    track('initiate_checkout',item.item,Array.from(basket.values()).reduce((sum,row) => sum + row.qty * row.item.price,0),Array.from(basket.keys()));
+    alert('Demo checkout only. This sample site does not take payment or create orders.');
+  });
+  document.getElementById('pinForm').addEventListener('submit',event => {
+    event.preventDefault();
+    document.getElementById('pinResult').textContent = 'PIN format looks valid. Live delivery coverage has not been configured for this demo.';
+  });
+  document.getElementById('allow').addEventListener('click',() => {
+    allowed = true;
+    sessionStorage.setItem(consentKey,'yes');
+    showStatus();
+    loadGtm();
+  });
+  document.getElementById('deny').addEventListener('click',() => {
+    allowed = false;
+    sessionStorage.removeItem(consentKey);
+    location.reload();
+  });
+  renderProducts('all');
+  renderBasket();
+  showStatus();
+  loadGtm();
+</script>
+</body>
+</html>
